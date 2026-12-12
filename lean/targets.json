@@ -24,6 +24,30 @@
           "value": "该问题要求用有效算法把所有伪回文前缀纳入构造阶段，同时保持生成的无限词。"
         }
       },
+      "review": {
+        "boundary_cases": "Stage zero is empty and the first query uses an empty prefix. An empty alphabet has no input letter stream. Dummy coordinate zero can be filled whenever the input exists.",
+        "correspondence": {
+          "conclusion": "One computable query yields each output coordinate after a finite read, preserving the generated word and covering every pseudopalindromic prefix.",
+          "correspondence": "Finite alphabets are represented by numbered letters. Involutory antimorphisms are represented by letter images followed by reversal. Strict growth of the closure stages fixes the infinite word. Both language versions state that the output has two directive streams and preserves the word.",
+          "definitions": "Section Two defines finite words and involutory antimorphisms. Definition One gives generation, and Definition Two with Section Three subsection Three gives normalization.",
+          "hypotheses": "The input includes a finite alphabet, any sequence of letters, any sequence of involutory antimorphisms, and their generated word and closure stages.",
+          "reviewer": "site-review-meN58O7ZzrL7-zg9OllsieuvokrVZGdpaAmCy2cjwso",
+          "scope": "The algorithm question covers all finite alphabets. The fixed alternating ternary question and the periodicity conjecture have separate permanent identifiers.",
+          "source_statement": "The opening paragraph of Section Six on printed page Twenty asks for an algorithm producing a normalized directive from a given directive over a ternary or arbitrary alphabet."
+        },
+        "dependencies": "The target imports Mathlib for finite alphabets, lists, involutivity and computability. Its definitions follow Sections Two and Three of the paper. The binary and later ternary algorithms cover their respective alphabet sizes. The fixed Trureturing existence declaration is an auxiliary result.",
+        "domains": "The alphabets are finite. The directive and output coordinates start at one, while word offsets and stages start at zero.",
+        "evidence": {
+          "audit_sha256": "dd8fd95ec12f2c0a34bd4b7abe2fb22f52bb0a40ce30cffd9b7858eb329fe00c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee807cf76d8a53f617194df3496e8c3a8512fa3ed6fe5fcd38a96449cee65710"
+        },
+        "nonvacuity": "Reversal with a constant letter gives admissible generation over every nonempty finite alphabet. The output must have a finite successful read for every positive index.",
+        "preparer": "site-publication-0973ca042136831c6a8576cf8891d7b9f6997c5e",
+        "reviewer": "site-review-meN58O7ZzrL7-zg9OllsieuvokrVZGdpaAmCy2cjwso",
+        "source_sha256": "4e8e514d83960b53b1fd0f9f23be055e21cb9ac1d4ba2a5fb05090b3325eed68",
+        "target_digest": "7e096813da3fd93ddf7cea949051c34a8807af9c30e098222308c3b7a907bc1d"
+      },
       "source": {
         "authors": [
           "Josef Florian",
@@ -35,7 +59,7 @@
         "revision": "0973ca042136831c6a8576cf8891d7b9f6997c5e",
         "sha256": "4e8e514d83960b53b1fd0f9f23be055e21cb9ac1d4ba2a5fb05090b3325eed68"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7e096813da3fd93ddf7cea949051c34a8807af9c30e098222308c3b7a907bc1d"
     }
   }
