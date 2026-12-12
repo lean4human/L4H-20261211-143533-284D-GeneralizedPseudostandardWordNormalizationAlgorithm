@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first directive index is one. An identity map and the first letter can fill dummy coordinate zero on any valid input.",
+      "clause": "input-directive",
+      "conclusion": "The same procedure handles any valid input directive stream and its generated word.",
+      "definitions": "Fin d encodes a finite alphabet by indices. Each directive coordinate has a letter and a letter-image function.",
+      "dependencies": "Relabeling a finite alphabet by its indices respects free-monoid concatenation and the order of directive coordinates.",
+      "hypotheses": "Every input image function is involutive. The given word and stages satisfy the generation predicate.",
+      "nonvacuity": "A singleton alphabet admits a constant letter stream with reversal and closure stages. Size zero admits no letter stream.",
+      "quantifiers": "The query comes before the universal quantifiers over finite size, input streams, infinite word and stage sequence.",
+      "scope_and_credit": "Section Two defines the alphabet and Definition One specifies the input. Section Six asks for a procedure for every such input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is fixed by every such action. On words of length one the action is exactly the letter function.",
+      "clause": "antimorphism",
+      "conclusion": "Mapping the letters and reversing their order gives the entire word action. Iteration twice gives the identity.",
+      "definitions": "An involutive antimorphism preserves the unit and permutes the indecomposable nonempty words, which are the letters.",
+      "dependencies": "List mapping and reversal give the reversed concatenation order. Involutivity of the letter function gives involutivity on words.",
+      "hypotheses": "The input and output functions are involutions on letters, and each witness for a fixed prefix satisfies the same condition.",
+      "nonvacuity": "The identity letter function followed by reversal provides an admissible action on every finite alphabet.",
+      "quantifiers": "Both identities concern every finite word. Reversal of concatenation concerns each ordered pair of finite words.",
+      "scope_and_credit": "Section Two on printed page Three states the two identities and observes that letter images determine the antimorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word closes to itself. A nonempty input concatenated with its image gives a fixed extension of twice its length.",
+      "clause": "shortest-closure",
+      "conclusion": "The closure is the shortest fixed prefix extension. A shortest fixed word is determined by its input prefix and reflected suffix.",
+      "definitions": "The relation requires prefix containment, fixation by the specified antimorphism and minimal length.",
+      "dependencies": "The existence and uniqueness observations use reversal of concatenation and the involution identity.",
+      "hypotheses": "When used in generation, the given word action comes from an involutive letter function.",
+      "nonvacuity": "The input concatenated with its image is a fixed extension. A shortest extension has length at most twice the input length, so its initial prefix and reflected suffix determine it.",
+      "quantifiers": "The third conjunct compares the proposed closure length with the length of every finite fixed extension of the input.",
+      "scope_and_credit": "The final definition paragraph of Section Two on printed page Three defines the same pseudopalindromic closure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Stage zero is empty. The first step uses the directive letter and the antimorphism at index one.",
+      "clause": "generation",
+      "conclusion": "The stages are prefixes of a common infinite word. Their lengths grow by at least one per step and determine the entire word.",
+      "definitions": "The wordPrefix function reads the first specified number of letters of the word, starting from offset zero.",
+      "dependencies": "The shortest-closure predicate determines successor stages, and the prefix relation identifies their shared limit word.",
+      "hypotheses": "The successor uses the letter and antimorphism at the same positive index. The previous stage is the prefix being extended.",
+      "nonvacuity": "Every valid directive gives closure stages starting at the empty word. Their increasingly long prefixes determine a unique limit.",
+      "quantifiers": "The successor recursion and prefix relation hold for every stage. The zero condition fixes the first stage separately.",
+      "scope_and_credit": "Definition One on printed page Four gives the recurrence, the empty stage, and the positive starting index for directives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prefix of length zero is present at stage zero. Ordinary palindromes are included via reversal.",
+      "clause": "normalization",
+      "conclusion": "Every finite prefix fixed by at least one involutory antimorphism occurs as a stage in the output construction.",
+      "definitions": "The fixed-point condition ranges over all involutive letter maps of the alphabet. List equality identifies an exact matching prefix.",
+      "dependencies": "The test uses the finite prefix of the word, the word-level antimorphism encoding and the output stage sequence.",
+      "hypotheses": "The prefix belongs to the common infinite word. Its fixing map may be different from maps seen in the directive.",
+      "nonvacuity": "The original stages already provide arbitrarily long fixed prefixes. Normalization also tests the prefixes lying between those stages.",
+      "quantifiers": "Each finite prefix length is considered. A fixing involution can be chosen for each prefix, and the matching stage may depend on that prefix.",
+      "scope_and_credit": "Definition Two states the binary version, and the opening of Section Three subsection Three extends it to larger alphabets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The obligation includes words omitting some alphabet letters and inputs that already satisfy the normalization condition.",
+      "clause": "same-word-output",
+      "conclusion": "The output directive generates exactly the input word and its stages contain every pseudopalindromic prefix.",
+      "definitions": "The corrected Chinese source explicitly gives a letter sequence and a sequence of involutory antimorphisms, as required by the two Lean witnesses.",
+      "dependencies": "Generation and normalization share the output stages. The following query clause ties the two directive streams to the same procedure.",
+      "hypotheses": "Both generation predicates use the same infinite word variable. The output uses the same shortest-closure recursion as the input.",
+      "nonvacuity": "Constant-letter directives are permitted over any nonempty alphabet, and larger alphabets also allow varying input letters.",
+      "quantifiers": "For each admissible input, one output letter stream, one antimorphism stream and one stage stream satisfy the obligations jointly.",
+      "scope_and_credit": "The opening of Section Six asks for this transformation. The following paragraph introduces the separate periodicity conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The procedure begins at the empty input prefix. The output position is always positive. Calls on malformed codes impose no correctness obligation.",
+      "clause": "uniform-computability",
+      "conclusion": "The query returns a finite optional code. A successful read identifies both components of the requested output.",
+      "definitions": "Each code stores the index of a letter and the complete ordered list of letter images for its involution.",
+      "dependencies": "The natural-number encoding and Mathlib computability predicate give a finite operation for each invocation.",
+      "hypotheses": "Computability applies to the entire data type. The correctness promise uses only calls arising from admissible input streams.",
+      "nonvacuity": "Every valid finite input prefix is represented by a finite list of natural-number data, including the complete letter tables.",
+      "quantifiers": "One computable function handles every alphabet size, positive output index and input stream.",
+      "scope_and_credit": "The paper asks for an algorithm and leaves its computational model open. The manuscript specifies the finite-prefix model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-letter alphabet has a single involutory table. An empty alphabet has no directive letter to encode.",
+      "clause": "entry-encoding",
+      "conclusion": "The full code identifies the letter and the antimorphism, including its action on letters unused in the infinite word.",
+      "definitions": "The natural-number code holds the letter index and an ordered list of images. The table extends to words by mapping the letters and reversing their order.",
+      "dependencies": "The type of the code is a pair of a natural number and a list of natural numbers. The list enumerates the images in the order of the finite alphabet.",
+      "hypotheses": "Each encoded letter and table value belongs to the same numbered alphabet. Source validity also requires the table to be involutive.",
+      "nonvacuity": "The identity table yields valid codes on every nonempty alphabet. Each transposition of two letters also gives valid codes for its alphabet.",
+      "quantifiers": "For any alphabet size, the encoding covers every directive letter together with a complete table of images for that alphabet.",
+      "scope_and_credit": "Section Two states that letter images determine the antimorphism. The numbered alphabet and table order are choices of the frozen formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A successful query on the empty prefix has no shorter input prefix to check. Both input and output coordinates begin at one.",
+      "clause": "finite-termination",
+      "conclusion": "Increasing the length from zero reaches a first successful read at each output coordinate, producing the witnesses required above.",
+      "definitions": "The read encodes exactly the requested number of positive input coordinates. Its successful return is the corresponding full output code.",
+      "dependencies": "The proof obligation combines a single total computable query, per-coordinate termination, and the common output specification.",
+      "hypotheses": "Admissible streams are arbitrary sequences of letters and involutions. They may be presented as oracles without a computability premise.",
+      "nonvacuity": "The read length may depend on the stream and the requested index. The quantified statement covers every output coordinate.",
+      "quantifiers": "For each positive output index and every admissible input, a finite prefix length gives an answer and each strictly shorter prefix yields none.",
+      "scope_and_credit": "The original algorithm must produce an infinite normalized directive effectively from a given directive, and these finite reads express that obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee807cf76d8a53f617194df3496e8c3a8512fa3ed6fe5fcd38a96449cee65710",
+  "repository": "lean4human/L4H-20261211-143533-284D-GeneralizedPseudostandardWordNormalizationAlgorithm",
+  "reviewer_operation": "site-review-meN58O7ZzrL7-zg9OllsieuvokrVZGdpaAmCy2cjwso",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph of Section Six asks for an effective transformation of a given directive pair over any finite alphabet. The frozen English and Chinese statements include the input letters and involutory antimorphisms, shortest closures, preservation of the infinite word, and all pseudopalindromic prefixes. One computable finite-prefix query provides a first successful read of both output components for each positive position. The next paragraph introduces the separate periodicity conjecture. The earlier question on page Eight concerns a particular alternating ternary directive.",
+  "source_digest": "4e8e514d83960b53b1fd0f9f23be055e21cb9ac1d4ba2a5fb05090b3325eed68",
+  "target_id": "proposition"
+}
